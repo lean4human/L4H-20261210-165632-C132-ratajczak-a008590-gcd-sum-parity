@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165632-C132-ratajczak-a008590-gcd-sum-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $m>1$ and each integer $k$ with $1\\le k\\le m$ and $d=\\gcd(k,m)>1$, let $p(d)$ be the least prime factor of $d$. The second-largest common divisor of $k$ and $m$ is $d/p(d)$, and their second-smallest common divisor is $p(d)$. Form the two sums\n$$\nG(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}\\frac{\\gcd(k,m)}{p(\\gcd(k,m))}\n\\qquad\\text{and}\\qquad\nL(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}p(\\gcd(k,m))\n$$\nover the same indices.\n\nRatajczak conjectured that $G(m)$ and $L(m)$ are both even if and only if $8\\mid m$. Thus the integers in this domain for which both sums are even are exactly the positive terms of OEIS A008590.",
+          "title": "Ratajczak’s parity conjecture for common-divisor sums in OEIS A008590",
+          "value": "The conjecture characterizes the positive multiples of eight by the joint parity of two sums of common divisors."
+        },
+        "zh": {
+          "statement": "对每个自然数 $m>1$ 以及每个满足 $1\\le k\\le m$ 且 $d=\\gcd(k,m)>1$ 的整数 $k$，令 $p(d)$ 为 $d$ 的最小素因子。$k$ 与 $m$ 的第二大公约数为 $d/p(d)$，第二小公约数为 $p(d)$。在同一组下标上求下列两个和。\n$$\nG(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}\\frac{\\gcd(k,m)}{p(\\gcd(k,m))}\n\\qquad\\text{和}\\qquad\nL(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}p(\\gcd(k,m))\n$$\n\nRatajczak 猜想，$G(m)$ 和 $L(m)$ 同为偶数当且仅当 $8\\mid m$。因此，在这个定义域内，两项和同为偶数的整数恰是 OEIS A008590 的正项。",
+          "title": "OEIS A008590 中 Ratajczak 的公约数和奇偶性猜想",
+          "value": "这条猜想用两项公约数和的同时偶性刻画了 8 的正倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lechoslaw Ratajczak"
+        ],
+        "locator": "OEIS A008590, COMMENTS (%C), Lechoslaw Ratajczak’s comment dated 3 September 2017, beginning “Conjecture: let gcd_2(b,c) be the second greatest common divisor”, with the three examples that follow. Vincenzo Librandi’s FORMULA (%F) comment identifies the sequence as $a(n)=8n$.",
+        "path": "README.md",
+        "prior_credit": "Lechoslaw Ratajczak posed the conjecture in 2017 and reported a finite check. Trureturing’s cited Lean theorem proves the equivalence for every natural number $m>1$.",
+        "revision": "795f5529317cf16fb4b21b33ab57fb190e4c5f0c",
+        "sha256": "80726f51513958d16a3a0467250f10782bcc75d851c2970c0cfa24be3e6e97ac"
+      },
+      "state": "preparing",
+      "target_digest": "c2603730eb301b7ddb2304708448b1a299ffbc6c3e1176bc77d55a58625702bb"
+    }
+  }
 }
