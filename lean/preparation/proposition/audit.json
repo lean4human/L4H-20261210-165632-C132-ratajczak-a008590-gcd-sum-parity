@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 1, the only interval index has gcd 1 and is discarded. Both sums are zero and 8 does not divide 1.",
+      "clause": "domain-and-boundary",
+      "conclusion": "The parity equivalence is required for every m in this restricted domain, with no further hypothesis on m.",
+      "definitions": "The interval and gcd filter are given by Finset.Icc 1 m and Nat.gcd k m ≠ 1 in the two preceding definitions.",
+      "dependencies": "The domain uses Mathlib natural order and the finite interval notation. The frozen theorem introduces no extra assumption for the boundary.",
+      "hypotheses": "Lean uses the hypothesis 1 < m. The integer k in the manuscript is positive by its lower bound, so the natural index preserves the range.",
+      "nonvacuity": "For every admissible m, the endpoint k = m survives because Nat.gcd m m = m > 1. The domain includes m = 8.",
+      "quantifiers": "The theorem quantifies over every natural m greater than one. Each sum ranges over natural k in its inclusive finite interval.",
+      "scope_and_credit": "OEIS A008590 COMMENTS gives the positive sequence terms. The explicit m > 1 cutoff follows the Trureturing archive, Problem lines 40–47.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d is prime, the quotient is 1, the second-largest positive divisor. Coprime pairs are outside the summand specification.",
+      "clause": "second-largest-common-divisor",
+      "conclusion": "a008590Gcd2 computes the quotient d / p(d) used as the summand in a008590G.",
+      "definitions": "For a positive d greater than one, d divided by its least prime factor is its greatest proper divisor by the complementary-divisor order reversal.",
+      "dependencies": "Nat.gcd, Nat.minFac and natural division provide the three operations appearing explicitly in the Lean definition.",
+      "hypotheses": "The bounded positive indices give a positive gcd, and the sum filter removes gcd 1. The relevant natural division is exact.",
+      "nonvacuity": "For k = m = 8, d = 8 and the function returns 4, which occurs as the last term of the first OEIS example.",
+      "quantifiers": "The manuscript identifies the second-largest common divisor for each index k in the indicated range with d = gcd(k,m) > 1.",
+      "scope_and_credit": "Ratajczak defines gcd_2 in COMMENTS, HTML line 212. The archive records the least-prime-factor representation in Problem lines 33–38.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For prime d the second-smallest divisor is d itself. The filter excludes d = 1, where only one positive divisor exists.",
+      "clause": "second-smallest-common-divisor",
+      "conclusion": "a008590Lcd2 computes p(d) as specified in the manuscript and feeds the second filtered sum.",
+      "definitions": "The positive divisors of the gcd are the common divisors. Their least element is 1 and the least one above 1 is Nat.minFac d.",
+      "dependencies": "The Lean definition uses only Mathlib natural gcd and the least prime factor function Nat.minFac.",
+      "hypotheses": "The filter supplies d ≠ 1 and positivity of k and m supplies d > 0. These facts ensure the least prime factor is defined mathematically.",
+      "nonvacuity": "The k = 3 term in the worked example m = 24 has gcd 3 and gives the second-smallest divisor 3.",
+      "quantifiers": "For each k with 1 ≤ k ≤ m and d = gcd(k,m) > 1, the manuscript uses the second-smallest positive common divisor.",
+      "scope_and_credit": "Ratajczak defines lcd_2 in COMMENTS, HTML line 212, and the m = 24 example at line 218 illustrates the convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint k = m is included for every m > 1. At the excluded boundary m = 1 the common filtered set is empty.",
+      "clause": "joint-filtered-sums",
+      "conclusion": "The frozen display defines G and L as natural sums over exactly the two terms in the specified order, with no multiplicities beyond summing once per k.",
+      "definitions": "The first sum uses a008590Gcd2 and the second uses a008590Lcd2. They share the same Finset.Icc and the same gcd filter.",
+      "dependencies": "Mathlib Finset.Icc, Finset.filter and finite sums implement the range, predicate and aggregation in the display.",
+      "hypotheses": "For an admissible m, the positivity of k and m plus Nat.gcd k m ≠ 1 is equivalent to the stated d > 1 condition.",
+      "nonvacuity": "At m = 8 the source example has four selected indices, with both sums equal to 8. Thus the shared filter yields actual summands.",
+      "quantifiers": "At each fixed natural m, each sum visits all k in the inclusive interval from 1 to m whose gcd with m differs from one.",
+      "scope_and_credit": "Both sums are in the same sentence of the Ratajczak comment, HTML line 212. The illustrations at lines 214–218 instantiate the joint condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain excludes zero and the empty sums at one. Within the domain, the formula a(n) = 8n identifies 8 ∣ m with positive sequence membership.",
+      "clause": "simultaneous-evenness-iff-eight-divides",
+      "conclusion": "The target asserts that the two evenness conditions together imply 8 ∣ m and that 8 ∣ m implies both evenness conditions.",
+      "definitions": "Even is evaluated on each natural-valued sum. The Lean conjunction binds both parity tests before the biconditional with natural divisibility.",
+      "dependencies": "The proposition combines the four local definitions with Mathlib Even and natural divisibility. The fixed Trureturing result serves as a proof citation.",
+      "hypotheses": "The outer implication assumes 1 < m. Neither parity test nor divisibility by eight is an extra global hypothesis.",
+      "nonvacuity": "The OEIS example m = 8 realizes simultaneous evenness and divisibility by eight. At m = 2 the first sum is 1.",
+      "quantifiers": "The equivalence is asserted for all natural m with 1 < m, beyond the finite range reported in the source.",
+      "scope_and_credit": "Ratajczak proposed the classification in 2017. Librandi recorded the sequence formula, and Trureturing later supplied the full Lean proof for the archived domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b75714343cd712be31f047f1dcffe4d54b38496eb42eb9cfb647b14dec175458",
+  "repository": "lean4human/L4H-20261210-165632-C132-ratajczak-a008590-gcd-sum-parity",
+  "reviewer_operation": "site-review-ptjclkhEUJoWDylH0D0o1LeStWFcERvUAnFVGEpX43c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The signed OEIS A008590 comment on HTML lines 210–220 gives both ranked divisors, the common filtered range, and a single simultaneous characterization of the positive sequence terms. The formula on line 279 identifies the sequence as a(n) = 8n. The archive on lines 33–47 spells out the least-prime-factor convention and the m > 1 boundary. The frozen README and Lean target retain all of these components and both implications. The three worked cases and the finite check illustrate the stated characterization.",
+  "source_digest": "80726f51513958d16a3a0467250f10782bcc75d851c2970c0cfa24be3e6e97ac",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这条猜想用两项公约数和的同时偶性刻画了 8 的正倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "For m > 1, the endpoint k = m remains in both sums. At m = 1 the filter excludes the sole index, both sums equal zero, and 8 does not divide 1.",
+        "correspondence": {
+          "conclusion": "The conjunction Even (a008590G m) ∧ Even (a008590L m) holds if and only if 8 divides m for every admissible m.",
+          "correspondence": "The manuscript display and Lean definitions use the same inclusive interval and coprime exclusion. The biconditional identifies exactly the qualifying integers with the positive A008590 terms.",
+          "definitions": "For d = gcd(k,m) > 1, the least prime factor p(d) is the second-smallest common divisor, and d / p(d) is the second-largest. The Lean definitions use Nat.minFac and Nat.gcd for these quantities.",
+          "hypotheses": "The archive fixes m as a natural number greater than one. For positive k between 1 and m, the condition gcd(k,m) ≠ 1 is equivalent to gcd(k,m) > 1.",
+          "reviewer": "site-review-ptjclkhEUJoWDylH0D0o1LeStWFcERvUAnFVGEpX43c",
+          "scope": "The audited claim is the simultaneous characterization in Ratajczak’s signed comment, under the boundary interpretation at archive lines 33–47. The examples, the two parity conditions, and the two directions belong to the same conjecture.",
+          "source_statement": "In OEIS A008590 COMMENTS, HTML lines 210–220, Ratajczak identifies the positive sequence terms with the integers satisfying the two parity tests simultaneously. FORMULA line 279 gives a(n) = 8n."
+        },
+        "dependencies": "Target.lean imports Mathlib. It gives both summands and both finite sums locally. Trureturing appears as prior proof credit and as the direct citation in the separate Solution.lean.",
+        "domains": "The interval forces the manuscript’s integer k to be positive, so it is represented exactly by a Lean natural index. The functions and sums are natural-valued.",
+        "evidence": {
+          "audit_sha256": "fd255a4f2aacdea785d61a5e1f4c31855118fd95d89d4089f04b09532b2a1e5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b75714343cd712be31f047f1dcffe4d54b38496eb42eb9cfb647b14dec175458"
+        },
+        "nonvacuity": "The domain includes m = 8. The four summands in each sum give the source values 8 and 8. The smallest allowed m = 2 is also in scope.",
+        "preparer": "site-publication-795f5529317cf16fb4b21b33ab57fb190e4c5f0c",
+        "reviewer": "site-review-ptjclkhEUJoWDylH0D0o1LeStWFcERvUAnFVGEpX43c",
+        "source_sha256": "80726f51513958d16a3a0467250f10782bcc75d851c2970c0cfa24be3e6e97ac",
+        "target_digest": "c2603730eb301b7ddb2304708448b1a299ffbc6c3e1176bc77d55a58625702bb"
+      },
       "source": {
         "authors": [
           "Lechoslaw Ratajczak"
@@ -34,7 +58,7 @@
         "revision": "795f5529317cf16fb4b21b33ab57fb190e4c5f0c",
         "sha256": "80726f51513958d16a3a0467250f10782bcc75d851c2970c0cfa24be3e6e97ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2603730eb301b7ddb2304708448b1a299ffbc6c3e1176bc77d55a58625702bb"
     }
   }

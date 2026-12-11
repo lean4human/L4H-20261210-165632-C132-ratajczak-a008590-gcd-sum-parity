@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The range includes $k=m$ and omits coprime pairs. The restriction $m>1$ follows the scope specified in the Trureturing archive. At $m=1$, both sums are empty and equal to zero, even though $8\\nmid 1$.",
+      "id": "domain-and-boundary",
+      "lean_fragment": "  ∀ m : ℕ, 1 < m → ((Even (a008590G m) ∧ Even (a008590L m)) ↔ 8 ∣ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each natural number $m>1$ and each integer $k$ with $1\\le k\\le m$ and $d=\\gcd(k,m)>1$, let $p(d)$ be the least prime factor of $d$. The second-largest common divisor of $k$ and $m$ is $d/p(d)$, and their second-smallest common divisor is $p(d)$.",
+      "id": "second-largest-common-divisor",
+      "lean_fragment": "def a008590Gcd2 (k m : ℕ) : ℕ :=\n  Nat.gcd k m / Nat.minFac (Nat.gcd k m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each natural number $m>1$ and each integer $k$ with $1\\le k\\le m$ and $d=\\gcd(k,m)>1$, let $p(d)$ be the least prime factor of $d$. The second-largest common divisor of $k$ and $m$ is $d/p(d)$, and their second-smallest common divisor is $p(d)$.",
+      "id": "second-smallest-common-divisor",
+      "lean_fragment": "def a008590Lcd2 (k m : ℕ) : ℕ :=\n  Nat.minFac (Nat.gcd k m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nG(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}\\frac{\\gcd(k,m)}{p(\\gcd(k,m))}\n\\qquad\\text{and}\\qquad\nL(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}p(\\gcd(k,m))\n$$\nover the same indices.",
+      "id": "joint-filtered-sums",
+      "lean_fragment": "def a008590G (m : ℕ) : ℕ :=\n  ∑ k ∈ (Finset.Icc 1 m).filter (fun k => Nat.gcd k m ≠ 1), a008590Gcd2 k m\n\ndef a008590L (m : ℕ) : ℕ :=\n  ∑ k ∈ (Finset.Icc 1 m).filter (fun k => Nat.gcd k m ≠ 1), a008590Lcd2 k m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ratajczak conjectured that $G(m)$ and $L(m)$ are both even if and only if $8\\mid m$. Thus the integers in this domain for which both sums are even are exactly the positive terms of OEIS A008590.",
+      "id": "simultaneous-evenness-iff-eight-divides",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 < m → ((Even (a008590G m) ∧ Even (a008590L m)) ↔ 8 ∣ m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-795f5529317cf16fb4b21b33ab57fb190e4c5f0c",
+  "reading": {
+    "en": {
+      "contribution": "The registration makes the shared finite range, the least-prime-factor formulas and the boundary m = 1 explicit. It states both directions of the conjecture in one Lean proposition.",
+      "credit": "Lechoslaw Ratajczak posed the conjecture in the OEIS A008590 comments on 3 September 2017. Vincenzo Librandi recorded the sequence formula in the FORMULA section. Trureturing later formalized the proof for natural m greater than one.",
+      "motivation": "The conjecture recognizes the positive multiples of eight through simultaneous evenness of two sums of ranked common divisors.",
+      "statement": "For each natural number $m>1$ and each integer $k$ with $1\\le k\\le m$ and $d=\\gcd(k,m)>1$, let $p(d)$ be the least prime factor of $d$. The second-largest common divisor of $k$ and $m$ is $d/p(d)$, and their second-smallest common divisor is $p(d)$. Form the two sums\n$$\nG(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}\\frac{\\gcd(k,m)}{p(\\gcd(k,m))}\n\\qquad\\text{and}\\qquad\nL(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}p(\\gcd(k,m))\n$$\nover the same indices.\n\nRatajczak conjectured that $G(m)$ and $L(m)$ are both even if and only if $8\\mid m$. Thus the integers in this domain for which both sums are even are exactly the positive terms of OEIS A008590.",
+      "title": "Ratajczak’s parity conjecture for common-divisor sums in OEIS A008590"
+    },
+    "zh": {
+      "contribution": "本次登记明确两项和的共同求和范围、用最小素因子表达的被加项，以及 m 等于 1 时的空和边界，并在同一 Lean 命题中表达双向等价。",
+      "credit": "Lechoslaw Ratajczak 于 2017 年 9 月 3 日在 OEIS A008590 评论栏提出猜想。Vincenzo Librandi 在公式栏给出数列公式。Trureturing 随后给出了自然数 m 大于 1 时的 Lean 证明。",
+      "motivation": "这条猜想用第二大和第二小公约数的两项和同时为偶数来刻画 8 的正倍数。",
+      "statement": "对每个自然数 $m>1$ 以及每个满足 $1\\le k\\le m$ 且 $d=\\gcd(k,m)>1$ 的整数 $k$，令 $p(d)$ 为 $d$ 的最小素因子。$k$ 与 $m$ 的第二大公约数为 $d/p(d)$，第二小公约数为 $p(d)$。在同一组下标上求下列两个和。\n$$\nG(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}\\frac{\\gcd(k,m)}{p(\\gcd(k,m))}\n\\qquad\\text{和}\\qquad\nL(m)=\\sum_{\\substack{1\\le k\\le m\\\\ \\gcd(k,m)\\ne 1}}p(\\gcd(k,m))\n$$\n\nRatajczak 猜想，$G(m)$ 和 $L(m)$ 同为偶数当且仅当 $8\\mid m$。因此，在这个定义域内，两项和同为偶数的整数恰是 OEIS A008590 的正项。",
+      "title": "OEIS A008590 中 Ratajczak 的公约数和奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165632-C132-ratajczak-a008590-gcd-sum-parity",
+  "review_scope": {
+    "boundary_cases": "For m > 1, the endpoint k = m remains in both sums. At m = 1 the filter excludes the sole index, both sums equal zero, and 8 does not divide 1.",
+    "correspondence": {
+      "conclusion": "The conjunction Even (a008590G m) ∧ Even (a008590L m) holds if and only if 8 divides m for every admissible m.",
+      "correspondence": "The manuscript display and Lean definitions use the same inclusive interval and coprime exclusion. The biconditional identifies exactly the qualifying integers with the positive A008590 terms.",
+      "definitions": "For d = gcd(k,m) > 1, the least prime factor p(d) is the second-smallest common divisor, and d / p(d) is the second-largest. The Lean definitions use Nat.minFac and Nat.gcd for these quantities.",
+      "hypotheses": "The archive fixes m as a natural number greater than one. For positive k between 1 and m, the condition gcd(k,m) ≠ 1 is equivalent to gcd(k,m) > 1.",
+      "reviewer": "site-review-ptjclkhEUJoWDylH0D0o1LeStWFcERvUAnFVGEpX43c",
+      "scope": "The audited claim is the simultaneous characterization in Ratajczak’s signed comment, under the boundary interpretation at archive lines 33–47. The examples, the two parity conditions, and the two directions belong to the same conjecture.",
+      "source_statement": "In OEIS A008590 COMMENTS, HTML lines 210–220, Ratajczak identifies the positive sequence terms with the integers satisfying the two parity tests simultaneously. FORMULA line 279 gives a(n) = 8n."
+    },
+    "dependencies": "Target.lean imports Mathlib. It gives both summands and both finite sums locally. Trureturing appears as prior proof credit and as the direct citation in the separate Solution.lean.",
+    "domains": "The interval forces the manuscript’s integer k to be positive, so it is represented exactly by a Lean natural index. The functions and sums are natural-valued.",
+    "nonvacuity": "The domain includes m = 8. The four summands in each sum give the source values 8 and 8. The smallest allowed m = 2 is also in scope.",
+    "preparer": "site-publication-795f5529317cf16fb4b21b33ab57fb190e4c5f0c",
+    "reviewer": "site-review-ptjclkhEUJoWDylH0D0o1LeStWFcERvUAnFVGEpX43c",
+    "source_sha256": "80726f51513958d16a3a0467250f10782bcc75d851c2970c0cfa24be3e6e97ac",
+    "target_digest": "c2603730eb301b7ddb2304708448b1a299ffbc6c3e1176bc77d55a58625702bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lechoslaw Ratajczak"
+    ],
+    "locator": "OEIS A008590, COMMENTS (%C), Lechoslaw Ratajczak’s comment dated 3 September 2017, beginning “Conjecture: let gcd_2(b,c) be the second greatest common divisor”, with the three examples that follow. Vincenzo Librandi’s FORMULA (%F) comment identifies the sequence as $a(n)=8n$.",
+    "path": "README.md",
+    "prior_credit": "Lechoslaw Ratajczak posed the conjecture in 2017 and reported a finite check. Trureturing’s cited Lean theorem proves the equivalence for every natural number $m>1$.",
+    "revision": "795f5529317cf16fb4b21b33ab57fb190e4c5f0c",
+    "sha256": "80726f51513958d16a3a0467250f10782bcc75d851c2970c0cfa24be3e6e97ac"
+  },
+  "source_digest": "80726f51513958d16a3a0467250f10782bcc75d851c2970c0cfa24be3e6e97ac",
+  "sources": {
+    "README.md": {
+      "sha256": "80726f51513958d16a3a0467250f10782bcc75d851c2970c0cfa24be3e6e97ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef a008590Gcd2 (k m : ℕ) : ℕ :=\n  Nat.gcd k m / Nat.minFac (Nat.gcd k m)\n\ndef a008590Lcd2 (k m : ℕ) : ℕ :=\n  Nat.minFac (Nat.gcd k m)\n\ndef a008590G (m : ℕ) : ℕ :=\n  ∑ k ∈ (Finset.Icc 1 m).filter (fun k => Nat.gcd k m ≠ 1), a008590Gcd2 k m\n\ndef a008590L (m : ℕ) : ℕ :=\n  ∑ k ∈ (Finset.Icc 1 m).filter (fun k => Nat.gcd k m ≠ 1), a008590Lcd2 k m\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 < m → ((Even (a008590G m) ∧ Even (a008590L m)) ↔ 8 ∣ m)\n",
+    "state": "preparing",
+    "target_digest": "c2603730eb301b7ddb2304708448b1a299ffbc6c3e1176bc77d55a58625702bb"
+  },
+  "target_id": "proposition"
+}
